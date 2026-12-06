@@ -978,6 +978,56 @@ These activities help maintain system security, keep computers up to date, and e
                   <a href="Testing DNS Name Resolution.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing DNS Name Resolution.JPG" 
                   alt="Network Connectivity Troubleshooting Lab" loading="lazy">
                   </a>
+
+==========
+
+<figure>
+                <figcaption><strong>03. Create Computer Groups.</strong></figcaption>  
+  <p>
+    
+    I created and configured computer groups in Windows Server Update Services (WSUS) to organize client computers into logical groups. 
+    This allows administrators to manage update deployments, approve updates, and control which updates are installed on specific computers.<br>
+
+ <Strong><u>Steps</u></Strong><br> 
+
+    > I opened Open the WSUS Administration Console.<br>
+    > I expanded your WSUS server.<br>
+    > I right-clicked <b>All Computers</b>.<br>
+    > I selected <b>Add Computer Group</b>.<br>
+    > I entered a group name, for example: <b>IT department Computers</b>.<br>
+    > I clicked <b>Add</b>.<br>
+    </p>
+<p style="color: #9AA9BD; font-weight: bold;">Screenshot 07: Creating WSUS Computer Group</p> 
+  
+    <a href="Create Computer Groups.JPG" target="_blank" rel="noopener noreferrer">
+      <img src="Create Computer Groups.JPG" alt="Active Directory" loading="lazy">
+    </a>
+  </figure>
+              
+  <figure>
+                <figcaption><strong>04. Configure Group Policy (GPO) for WSUS Clients.</strong> </figcaption>  
+  <p>
+     I created and configured Group Policy Objects (GPOs) in Windows Server Active Directory to direct domain computers to the WSUS server for Windows updates. 
+    Configured Windows Update policies to specify the intranet update service location, enabling client computers to receive updates from the centralized
+    WSUS server rather than directly from Microsoft Update.<br> 
+     
+    <Strong><u>Procedures</u></Strong><br>  
+
+    > I opened Opened Group Policy Management Console (Server Manager → Tools → Group Policy Management).<br>
+    > I created and configured a dedicated GPO for WSUS clients.<br>
+    > I configured the WSUS policy (Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update).<br>
+    > I entered WSUS server address. <br>
+    > I applied and verified the policy (On a domain client computer, I ran: gpupdate /force, then verified the applied policy by running: gpresult /r.)<br>
+    </p> 
+<p style="color: #9AA9BD; font-weight: bold;">Screenshot 08: Configuring Group Policy for WSUS Clients.</p> 
+                
+      <a href="wsus clients policy.JPG" target="_blank" rel="noopener noreferrer"><img src="wsus clients policy.JPG" 
+                      alt="Active Directory" loading="lazy"> </a>
+ </figure>   
+
+                    
+===============
+                    
  <!-- <figure class="wide-figure">
   <figcaption class="centered-caption"><strong>Conclusion </strong> </figcaption>
   <div class="centered-caption">
