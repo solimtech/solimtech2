@@ -981,50 +981,90 @@ These activities help maintain system security, keep computers up to date, and e
 </figure>
 
 
-<figure>
-                <figcaption><strong>03. Create Computer Groups.</strong></figcaption>  
-  <p>
-    
-    I created and configured computer groups in Windows Server Update Services (WSUS) to organize client computers into logical groups. 
-    This allows administrators to manage update deployments, approve updates, and control which updates are installed on specific computers.<br>
 
- <Strong><u>Steps</u></Strong><br> 
-
-    > I opened Open the WSUS Administration Console.<br>
-    > I expanded your WSUS server.<br>
-    > I right-clicked <b>All Computers</b>.<br>
-    > I selected <b>Add Computer Group</b>.<br>
-    > I entered a group name, for example: <b>IT department Computers</b>.<br>
-    > I clicked <b>Add</b>.<br>
-    </p>
-<p style="color: #9AA9BD; font-weight: bold;">Screenshot 07: Creating WSUS Computer Group</p> 
-  
-    <a href="Create Computer Groups.JPG" target="_blank" rel="noopener noreferrer">
-      <img src="Create Computer Groups.JPG" alt="Active Directory" loading="lazy">
-    </a>
-  </figure>
-              
-  <figure>
-                <figcaption><strong>04. Configure Group Policy (GPO) for WSUS Clients.</strong> </figcaption>  
-  <p>
-     I created and configured Group Policy Objects (GPOs) in Windows Server Active Directory to direct domain computers to the WSUS server for Windows updates. 
-    Configured Windows Update policies to specify the intranet update service location, enabling client computers to receive updates from the centralized
-    WSUS server rather than directly from Microsoft Update.<br> 
-     
-    <Strong><u>Procedures</u></Strong><br>  
-
-    > I opened Opened Group Policy Management Console (Server Manager → Tools → Group Policy Management).<br>
-    > I created and configured a dedicated GPO for WSUS clients.<br>
-    > I configured the WSUS policy (Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update).<br>
-    > I entered WSUS server address. <br>
-    > I applied and verified the policy (On a domain client computer, I ran: gpupdate /force, then verified the applied policy by running: gpresult /r.)<br>
-    </p> 
-<p style="color: #9AA9BD; font-weight: bold;">Screenshot 08: Configuring Group Policy for WSUS Clients.</p> 
+                <figure class="wide-figure">
+                <figcaption class="centered-caption"><strong>03. Test Network Connectivity</strong>
+                  <Strong><u>Introduction</u></Strong> 
+                  <p>Network connectivity testing is used to determine whether a computer can successfully communicate with other devices on a network. 
+                    The <b> Ping </b> command helps verify connectivity and identify potential communication problems.</p>
+                  <Strong><u>Objective </u></Strong>
+               <p>I used network diagnostic commands to test communication between the Windows client, 
+                 default gateway, and Windows Server.</p>
+                  <Strong><u>Procedures </u></Strong>
+                </figcaption> 
                 
-      <a href="wsus clients policy.JPG" target="_blank" rel="noopener noreferrer"><img src="wsus clients policy.JPG" 
-                      alt="Active Directory" loading="lazy"> </a>
- </figure>   
+                </figcaption>
+               
+                  <div class="wide-figure-content">
+                  <div class="step-copy"><strong><b><i>Step 1. Test Local Network Connectivity</i></b></strong>
+                    <p> 
+                     > I openned <b>Command Prompt </b> on my Windows 10 client,<br>
+                     > I entered the following command : <b> ping 127.0.0.1 </b>,<br>
+                     > I pressed <b>Enter</b>,<br>
+                     > I reviewed the results to verify that the local TCP/IP stack is responding.<br>
+                    </p>
+                  </div>
+                  <a href="Testing Local Network Connectivity.JPG" target="_blank" rel="noopener noreferrer">
+                    <img src="Testing Local Network Connectivity.JPG" alt="Network Connectivity Troubleshooting Lab" loading="lazy">
+                  </a>
+                    
+                  <div class="step-copy"><strong><b><i>Step 2. Test Default Gateway Connectivity</i></b></strong>   
+               
+                    <p>Next, I tested communication between my windows 10 client computer and the default gateway 
+                      to verify connectivity to the local network by using the following command:
+                     > I entered <b> ipconfig</b>,<br>
+                     > I pressed <b>Enter</b>,<br>
+                     > I identified the <b>Default Gateway</b> address (10.0.0.1), <br>
+                     > I ran <b>ping 10.0.0.1</b>,<br>
+                     >  I pressed <b>Enter</b>,<br>
+                    
+                    </p></div>
+                  <a href="Testing Default Gateway Connectivity.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing Default Gateway Connectivity.JPG" 
+                  alt="Network Connectivity Troubleshooting Lab" loading="lazy">
+                  </a>
 
+                    <div class="step-copy"><strong><b><i>Step 3. Test Windows Server Connectivity</i></b></strong>   
+               
+                    <p>Next, I tested network communication between my windows 10 client computer and the Windows Server (10.0.0.130) 
+                     to verify connectivity between both systems by using the following command:
+                     > I entered <b> ping 10.0.0.130</b>,<br>
+                     > I pressed <b>Enter</b>,<br>
+                     > I reviewed the results to verify communication between the client and Windows Server. <br>
+                      
+                    </p>
+                    </div>
+                  <a href="Testing Windows Server Connectivity.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing Windows Server Connectivity.JPG" 
+                  alt="Network Connectivity Troubleshooting Lab" loading="lazy">
+                  </a>
+                    <div class="step-copy"><strong><b><i>Step 4. Test External Network Connectivity</i></b></strong>   
+               
+                    <p>
+                      Next, I tested connectivity to an external IP address to verify whether 
+                      the client computer could reach resources outside the local network by using the following command:
+                     > I entered <b> ping 8.8.8.8</b> which is Google Public DNS,<br>
+                     > I pressed <b>Enter</b>,<br>
+                     > I reviewed the results to determine whether the client can communicate with an external network address. <br>
+                      
+                    </p>
+                    </div>
+                  <a href="Testing External Network Connectivity.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing External Network Connectivity.JPG" 
+                  alt="Network Connectivity Troubleshooting Lab" loading="lazy">
+                  </a>
+                     <div class="step-copy"><strong><b><i>Step 5. Test DNS Name Resolution</i></b></strong>   
+               
+                    <p>
+                     Then, I tested DNS name resolution to verify that the client computer could translate 
+                      domain names into IP addresses. by using the following command:
+                     > I entered <b> ping google.com</b>,<br>
+                     > I pressed <b>Enter</b>,<br>
+                     > I reviewed the results to verify whether the domain name resolves to an IP address and responds to ping requests. <br>
+                      
+                    </p>
+                    </div>
+                  <a href="Testing DNS Name Resolution.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing DNS Name Resolution.JPG" 
+                  alt="Network Connectivity Troubleshooting Lab" loading="lazy">
+                  </a>
+</figure>
                     
 ===============
                     
