@@ -912,7 +912,7 @@ These activities help maintain system security, keep computers up to date, and e
                   <div class="wide-figure-content">
                   <div class="step-copy"><strong><b><i>Step 1. Test Local Network Connectivity</i></b></strong>
                     <p> 
-                     > I openned <b>Command Prompt </b> on my Windows 10 client,<br>
+                     > I opened <b>Command Prompt </b> on my Windows 10 client,<br>
                      > I entered the following command : <b> ping 127.0.0.1 </b>,<br>
                      > I pressed <b>Enter</b>,<br>
                      > I reviewed the results to verify that the local TCP/IP stack is responding.<br>
@@ -998,7 +998,7 @@ These activities help maintain system security, keep computers up to date, and e
                   <div class="wide-figure-content">
                   <div class="step-copy"><strong><b><i>Step 1. Trace the Network Route</i></b></strong>
                     <p> 
-                     > I openned <b>Command Prompt </b> on my Windows 10 client,<br>
+                     > I opened <b>Command Prompt </b> on my Windows 10 client,<br>
                      > I entered the following command : <b> tracert 8.8.8.8 </b>,<br>
                      > I pressed <b>Enter</b>,<br>
                      > I allowed the command to complete,<br>
@@ -1006,26 +1006,29 @@ These activities help maintain system security, keep computers up to date, and e
                       your computer and the external destination.<br>
                     </p>
                     <Strong><i>Purpose: </i></Strong> 
-                      The tracert command identifies the network hops between your computer and a destination. 
-                      It helps identify where communication delays or routing problems may occur. 
+                      <p>The tracert command identifies the network hops between my computer and a destination. 
+                      It helps identify where communication delays or routing problems may occur.</p> 
                   </div>
                      
                   <a href="Tracing Network Route.JPG" target="_blank" rel="noopener noreferrer">
                     <img src="Tracing Network Route.JPG" alt="Network Connectivity Troubleshooting Lab" loading="lazy">
                   </a>
                     
-                  <div class="step-copy"><strong><b><i>Step 2. Test Default Gateway Connectivity</i></b></strong>   
+                  <div class="step-copy"><strong><b><i>Step 2. Check DNS Server Response</i></b></strong>   
                
-                    <p>Next, I tested communication between my windows 10 client computer and the default gateway 
-                      to verify connectivity to the local network by using the following command:
-                     > I entered <b> ipconfig</b>,<br>
+                    <p>
+                     > I opened <b>Command Prompt </b> on my Windows 10 client,<br>
+                     > I entered <b> nslookup google.com</b>,<br>
                      > I pressed <b>Enter</b>,<br>
-                     > I identified the <b>Default Gateway</b> address (10.0.0.1), <br>
-                     > I ran <b>ping 10.0.0.1</b>,<br>
-                     >  I pressed <b>Enter</b>,<br>
-                    
-                    </p></div>
-                  <a href="Testing Default Gateway Connectivity.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing Default Gateway Connectivity.JPG" 
+                     > I reviewed the results to identify 
+                       the DNS server being used and verify whether it successfully resolves the domain name.<br>  
+                    </p>
+                  <Strong><i>Purpose: </i></Strong> 
+                      <p> The nslookup command helps troubleshoot DNS problems by querying a 
+                        DNS server and checking whether domain names can be resolved into IP addresses.                      
+                      </p> 
+                  </div>
+                  <a href="Checking DNS Server Response.JPG" target="_blank" rel="noopener noreferrer"><img src="Checking DNS Server Response.JPG" 
                   alt="Network Connectivity Troubleshooting Lab" loading="lazy">
                   </a>
 
