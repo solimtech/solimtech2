@@ -1032,20 +1032,26 @@ These activities help maintain system security, keep computers up to date, and e
                   alt="Network Connectivity Troubleshooting Lab" loading="lazy">
                   </a>
 
-                    <div class="step-copy"><strong><b><i>Step 3. Test Windows Server Connectivity</i></b></strong>   
+                    <div class="step-copy"><strong><b><i>Step 3. Verify Network Configuration After Troubleshooting</i></b></strong>   
                
-                    <p>Next, I tested network communication between my windows 10 client computer and the Windows Server (10.0.0.130) 
-                     to verify connectivity between both systems by using the following command:
-                     > I entered <b> ping 10.0.0.130</b>,<br>
-                     > I pressed <b>Enter</b>,<br>
-                     > I reviewed the results to verify communication between the client and Windows Server. <br>
-                      
+                    <p>
+                     > I opened <b>Command Prompt </b> on my Windows 10 client,<br>
+                     > I ran <b> ipconfig</b>,<br>
+                     > I reviewed the the IPv4 address, subnet mask, and default gateway, <br>
+                     > I confirmed that the network configuration is still valid.  
                     </p>
+                      <Strong><i>Purpose: </i></Strong> 
+                      <p> To verify that the client retains its correct network configuration 
+                           after performing troubleshooting checks.                      
+                      </p> 
                     </div>
-                  <a href="Testing Windows Server Connectivity.JPG" target="_blank" rel="noopener noreferrer"><img src="Testing Windows Server Connectivity.JPG" 
+                  <a href="Verifying Network Configuration.JPG" target="_blank" rel="noopener noreferrer"><img src="Verifying Network Configuration.JPG" 
                   alt="Network Connectivity Troubleshooting Lab" loading="lazy">
                   </a>
-                    <div class="step-copy"><strong><b><i>Step 4. Test External Network Connectivity</i></b></strong>   
+
+
+                    
+                    <!--<div class="step-copy"><strong><b><i>Step 4. Test External Network Connectivity</i></b></strong>   
                
                     <p>
                       Next, I tested connectivity to an external IP address to verify whether 
